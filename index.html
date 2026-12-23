@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  A hosting company's help center with an AI Connect chat. The chat reads four tools from the MCP server
+  that server.mjs runs at /api/mcp: search the help articles, read one, check service status and open a
+  ticket. The visitor's own AI account answers, through AI Wallet or a sign in from the chat.
+  Put your site key in data-site-key (npx @tensorpass/aiconnect site-key yourdomain.com).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help Center | Northlight Hosting</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      data-site-key="" defer></script>
+    <style>
+      body { margin: 0; background: var(--aic-ground); color: var(--aic-ink); font-family: system-ui, sans-serif; }
+      main { display: grid; gap: 20px; max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--aic-muted); font-size: 17px; line-height: 1.5; }
+      ul { margin: 0; padding-left: 20px; color: var(--aic-muted); line-height: 1.7; }
+      .frame-notice { padding: 12px 16px; border: 1px solid var(--aic-border); border-radius: 12px; }
+      .frame-notice[hidden] { display: none; }
+      aiconnect-chat { --aic-inline-height: 620px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Northlight Hosting Help Center</h1>
+      <p>Describe what is wrong with your site. The assistant searches our help articles, checks service status, and
+        opens a ticket for an engineer if the articles don't solve it. It runs on your own AI account.</p>
+      <ul>
+        <li>502, 504 and slow sites</li>
+        <li>Redirect loops, caching and DNS after a move</li>
+        <li>Database errors, login attacks, backups and disk space</li>
+      </ul>
+      <p class="frame-notice" hidden>AI Wallet works on top level pages. Open this preview in its own tab, or sign in from the chat.</p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Support assistant" credit
+        system="You are the support assistant for Northlight Hosting. Search the help center before every answer and base your answer on the article steps, quoting commands exactly. Keep replies short and plain. If the visitor mentions emails or something that could be an outage, check service status first. If no article solves the problem, offer to open a ticket, ask for their email and site, and include the ids of the articles they already tried. Never ask for passwords."
+        suggestions='["My site shows 502 after I updated a plugin", "I am stuck in a redirect loop", "Password reset email never arrived"]'
+        tool-labels='{"search_help": "Searching the help center", "get_article": "Reading the article", "service_status": "Checking service status", "open_ticket": "Opening a ticket"}'></aiconnect-chat>
+    </main>
+    <script>
+      if (window.top !== window) document.querySelector('.frame-notice').hidden = false;
+    </script>
+  </body>
+</html>

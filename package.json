@@ -1,0 +1,15 @@
+{
+  "name": "aiconnect-support-helpdesk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A hosting help center whose AI Connect chat answers from the help articles, checks service status and opens a ticket when the articles don't cover the question.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

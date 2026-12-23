@@ -6,7 +6,19 @@ The chat answers on each visitor's own AI account through AI Wallet, so the help
 
 I built it to see how AI Connect works for the job I know best: first-line technical support. "Northlight Hosting" is made up. The ten articles are real fixes for the problems a managed WordPress host sees most (502s, timeouts, redirect loops, caching, DNS after a move, database errors, login attacks, backups and disk space), with the exact WP-CLI and shell commands.
 
-## Run it
+## Run it on your computer
+
+The help center runs on your own computer. Nothing is hosted, so `localhost:7108` only works while the server below is running.
+
+**1. Install Node.js.** Open a terminal (PowerShell on Windows, Terminal on Mac) and check:
+
+```bash
+node -v
+```
+
+If you see a version such as `v22.x`, go on. If the command is not recognised, install the LTS version from [nodejs.org](https://nodejs.org), then close and reopen the terminal.
+
+**2. Download the project and start it.**
 
 ```bash
 git clone https://github.com/himu98/aiconnect-support-helpdesk
@@ -15,9 +27,29 @@ npm install
 npm start
 ```
 
-Open http://localhost:7108 in a browser with [AI Wallet](https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge) and an AI account connected, then try one of the suggested questions.
+No Git? On this GitHub page click **Code > Download ZIP**, unzip it, open a terminal in the unzipped folder and run `npm install` then `npm start`.
 
-For free answers without a wallet and the other site-key features, create a key with `npx @tensorpass/aiconnect site-key yourdomain.com` and put it in `data-site-key` on the script tag in `index.html`. The key works on localhost too.
+When it's ready, the terminal prints:
+
+```
+Help center on http://localhost:7108
+```
+
+**3. Open the page.** Go to http://localhost:7108 in your browser. Keep the terminal open: closing it stops the server, and the page then shows "This site can't be reached".
+
+**4. Connect an AI account.** Add [AI Wallet](https://chromewebstore.google.com/detail/ai-wallet/gkmgamdkmlidbjfmheeghkcjdofdafge) to Chrome (or [Firefox](https://addons.mozilla.org/en-US/firefox/addon/ai-wallet/)), connect your ChatGPT, Claude, Gemini or other account in it, reload the page and click one of the suggested questions.
+
+**Optional: a site key.** For free answers without a wallet and the other site-key features, create a key with `npx @tensorpass/aiconnect site-key yourdomain.com` and put it in `data-site-key` on the script tag in `index.html`. The key works on localhost too.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "This site can't be reached" / `ERR_CONNECTION_REFUSED` | The server isn't running. Run `npm start` in the project folder and keep the terminal open. |
+| `node` or `npm` "is not recognized" | Install Node.js from nodejs.org, then open a new terminal. |
+| `git` "is not recognized" | Install Git from git-scm.com, or use Code > Download ZIP. |
+| `EADDRINUSE` when starting | Port 7108 is taken. Start on another port: `PORT=7200 npm start` (Mac/Linux) or `$env:PORT=7200; npm start` (PowerShell), then open that port. |
+| The chat asks you to connect | Install AI Wallet and connect an account, or add a site key. |
 
 ## The four tools
 
